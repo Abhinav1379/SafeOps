@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safeops"
+version = "1.0.0"
+description = "Read-only by default Windows system utility and diagnostics suite"
+requires-python = ">=3.11"
+license = {text = "PolyForm Noncommercial 1.0.0"}
+authors = [{name = "SafeOps contributors"}]
+dynamic = ["dependencies"]
+
+[project.scripts]
+safeops = "safeops.app:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["safeops*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --basetemp=.pytest-tmp"
+markers = ["windows: exercises native Windows file handles only in temporary directories"]
